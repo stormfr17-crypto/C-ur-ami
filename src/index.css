@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #070709;
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #070709;
+    overflow-x: hidden;
+  }
+
+  /* Optical compensation for light typography on dark obsidian */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(245, 245, 247, 0.78);
+    outline-offset: 2px;
+  }
+
+  /* Keep numeric percentage inputs sleek on dark surfaces */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* Realistic double-beat systolic pulse (lub-dub) using compositor transform only */
+@keyframes heartbeat-lubdub {
+  0% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(var(--beat-peak-1, 1.09));
+  }
+  23% {
+    transform: scale(0.99);
+  }
+  35% {
+    transform: scale(var(--beat-peak-2, 1.055));
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-ripple {
+  0% {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  16% {
+    opacity: var(--ripple-opacity, 0.35);
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-float-up {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 8px), -68px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-drift-down {
+  0% {
+    transform: translate3d(0, -18px, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, -8px), 54px, 0) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes ecg-draw {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0.25;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.heart-beating {
+  animation: heartbeat-lubdub var(--beat-duration, 1000ms) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.heart-ripple {
+  animation: pulse-ripple var(--beat-duration, 1000ms) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.heart-ripple-delayed {
+  animation: pulse-ripple var(--beat-duration, 1000ms) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: calc(var(--beat-duration, 1000ms) * 0.24);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.intro-ecg-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: ecg-draw 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes panel-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-heart-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  55% {
+    transform: scale(0.96);
+  }
+  75% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-panel-enter {
+  animation: panel-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-heart {
+  animation: intro-heart-pop 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom sleek blue-to-red spectrum slider */
+input[type="range"].spectrum-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    #1464f6 0%,
+    #3b5cf0 24%,
+    #7e3af2 48%,
+    #c82370 72%,
+    #e51538 100%
+  );
+  cursor: pointer;
+}
+
+input[type="range"].spectrum-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #f5f5f7;
+  border: 3px solid var(--thumb-accent, #e51538);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].spectrum-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+input[type="range"].spectrum-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #f5f5f7;
+  border: 3px solid var(--thumb-accent, #e51538);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].spectrum-slider:focus-visible {
+  outline: 2px solid rgba(245, 245, 247, 0.8);
+  outline-offset: 6px;
+}
+
+/* Subtle film grain background texture without images */
+.obsidian-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-beating,
+  .heart-ripple,
+  .heart-ripple-delayed,
+  .intro-ecg-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

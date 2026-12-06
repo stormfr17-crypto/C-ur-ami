@@ -1,0 +1,6 @@
+{
+  "name": "Pulsation",
+  "description": "Expérience interactive où un cœur bat en temps réel du bleu glacial (0 %) au rouge ardent (100 %) selon les personnes que tu aimes le plus et le moins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
